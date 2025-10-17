@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volleyball Punktezähler</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 90vh;
+            background-color: #f4f4f4;
+        }
+        .scoreboard {
+            background-color: white;
+            border: 2px solid #0056b3; /* Volleyball-Blau */
+            border-radius: 10px;
+            padding: 25px;
+            width: 350px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .team {
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .team-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #d9534f; /* Akzentfarbe */
+            min-width: 60px;
+        }
+        .controls button {
+            font-size: 16px;
+            padding: 10px 15px;
+            margin: 0 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            transition: background-color 0.2s;
+        }
+        .controls button:hover {
+            background-color: #0056b3;
+        }
+        #btn-reset {
+            margin-top: 20px;
+            background-color: #555;
+            width: 100%;
+        }
+        #btn-reset:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scoreboard">
+        <h2>Volleyball Spielstand</h2>
+        
+        <div class="team">
+            <span class="team-name">Heim</span>
+            <span id="score-team1" class="score">0</span>
+            <div class="controls">
+                <button id="btn-plus-team1">+</button>
+                <button id="btn-minus-team1">-</button>
+            </div>
+        </div>
+        
+        <div class="team">
+            <span class="team-name">Gast</span>
+            <span id="score-team2" class="score">0</span>
+            <div class="controls">
+                <button id="btn-plus-team2">+</button>
+                <button id="btn-minus-team2">-</button>
+            </div>
+        </div>
+        
+        <button id="btn-reset">Spiel zurücksetzen</button>
+    </div>
+
+    <script>
+        // Wir warten, bis das HTML-Dokument komplett geladen ist.
+        document.addEventListener("DOMContentLoaded", function() {
+        
+            // Schritt 1: Elemente aus dem HTML "greifen" und in Variablen speichern
+            const score1Display = document.getElementById('score-team1');
+            const score2Display = document.getElementById('score-team2');
+            
+            const btnPlus1 = document.getElementById('btn-plus-team1');
+            const btnMinus1 = document.getElementById('btn-minus-team1');
+            const btnPlus2 = document.getElementById('btn-plus-team2');
+            const btnMinus2 = document.getElementById('btn-minus-team2');
+            const btnReset = document.getElementById('btn-reset');
+
+            // Schritt 2: Die Punktestände als Zahlen speichern
+            let score1 = 0;
+            let score2 = 0;
+
+            // Schritt 3: Funktionen definieren (was soll bei Klick passieren?)
+
+            // Funktion, um die Anzeige zu aktualisieren
+            function updateDisplay() {
+                score1Display.textContent = score1;
+                score2Display.textContent = score2;
+            }
+
+            // Klick-Listener für Team 1 (Plus)
+            btnPlus1.addEventListener('click', function() {
+                score1++; // Erhöhe den Punktestand um 1
+                updateDisplay(); // Zeige den neuen Punktestand an
+            });
+
+            // Klick-Listener für Team 1 (Minus)
+            btnMinus1.addEventListener('click', function() {
+                if (score1 > 0) { // Nur reduzieren, wenn Punktestand > 0
+                    score1--;
+                    updateDisplay();
+                }
+            });
+
+            // Klick-Listener für Team 2 (Plus)
+            btnPlus2.addEventListener('click', function() {
+                score2++;
+                updateDisplay();
+            });
+
+            // Klick-Listener für Team 2 (Minus)
+            btnMinus2.addEventListener('click', function() {
+                if (score2 > 0) {
+                    score2--;
+                    updateDisplay();
+                }
+            });
+
+            // Klick-Listener für Reset
+            btnReset.addEventListener('click', function() {
+                score1 = 0;
+                score2 = 0;
+                updateDisplay(); // Setzt beide Anzeigen auf 0
+            });
+            
+        });
+    </script>
+
+</body>
+</html>
